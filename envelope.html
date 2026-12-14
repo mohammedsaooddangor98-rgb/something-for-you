@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift for You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #172440, #080d1c 75%);
+  color: #f4e8d0;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#d6b56d 1px, transparent 1px),
+    radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 90px 90px, 140px 140px;
+  background-position: 0 0, 40px 60px;
+  opacity: .35;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 420px);
+  text-align: center;
+}
+
+.subtitle {
+  color: #d6b56d;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #b8b5b0;
+  font-size: 13px;
+  margin-bottom: 65px;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  height: 240px;
+  display: flex;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 290px;
+  height: 175px;
+  background: #d5b875;
+  cursor: pointer;
+  border-radius: 4px;
+  box-shadow: 0 20px 55px #0008;
+  transform-style: preserve-3d;
+}
+
+/* LETTER - STAYS INSIDE */
+
+.letter {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 10px;
+  height: 145px;
+  background: #f7f0e3;
+  color: #172440;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  z-index: 2;
+  transform: none;
+}
+
+.letter span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+}
+
+.letter small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+/* LEFT FLAP */
+
+.left-flap {
+  position: absolute;
+  inset: 0;
+  background: #c5a565;
+  clip-path: polygon(0 0, 53% 50%, 0 100%);
+  transform-origin: left center;
+  transition: transform 1s ease;
+  z-index: 4;
+}
+
+/* RIGHT FLAP */
+
+.right-flap {
+  position: absolute;
+  inset: 0;
+  background: #d0b174;
+  clip-path: polygon(100% 0, 47% 50%, 100% 100%);
+  transform-origin: right center;
+  transition: transform 1s ease;
+  z-index: 4;
+}
+
+/* BOTTOM FLAP */
+
+.bottom-flap {
+  position: absolute;
+  inset: 0;
+  background: #e7cf98;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  transform-origin: bottom center;
+  transition: transform 1s ease;
+  z-index: 5;
+}
+
+/* TOP FLAP */
+
+.top-flap {
+  position: absolute;
+  inset: 0;
+  background: #b99a5b;
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  transform-origin: top center;
+  transition: transform 1s ease;
+  z-index: 6;
+}
+
+/* SEAL */
+
+.seal {
+  position: absolute;
+  z-index: 7;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #172440;
+  color: #e5c77e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 3px 10px #0004;
+  transition: opacity .4s ease;
+}
+
+/* OPEN ANIMATION */
+
+.envelope.open .top-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .bottom-flap {
+  transform: rotateX(-180deg);
+}
+
+.envelope.open .left-flap {
+  transform: rotateY(-120deg);
+}
+
+.envelope.open .right-flap {
+  transform: rotateY(120deg);
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+/* MESSAGE */
+
+.opening {
+  margin-top: 25px;
+  color: #d6c7a8;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.reveal {
+  display: none;
+  margin-top: 30px;
+  animation: fadeIn 1s ease forwards;
+}
+
+.reveal h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.reveal p {
+  font-size: 13px;
+  color: #c8c0b1;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.reveal a {
+  display: inline-block;
+  text-decoration: none;
+  color: #10182b;
+  background: #d6b56d;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.reveal a:hover {
+  background: #f0d99e;
+  transform: translateY(-3px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 400px) {
+  h1 {
+    font-size: 36px;
+  }
+
+  .envelope {
+    width: 270px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+  <div class="subtitle">A LITTLE SOMETHING FOR YOU</div>
+
+  <h1>For you, my love ♡</h1>
+
+  <p class="description">
+    I have something waiting for you...
+  </p>
+
+  <div class="envelope-area">
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+
+      <div class="letter">
+        <span>To my favourite person</span>
+        <small>MADE WITH LOVE ♡</small>
+      </div>
+
+      <div class="left-flap"></div>
+      <div class="right-flap"></div>
+      <div class="bottom-flap"></div>
+      <div class="top-flap"></div>
+
+      <div class="seal">T</div>
+
+    </div>
+
+  </div>
+
+  <p class="opening" id="instruction">
+    TAP THE ENVELOPE TO OPEN ♡
+  </p>
+
+  <div class="reveal" id="reveal">
+
+    <h2>A little surprise awaits...</h2>
+
+    <p>
+      I made something just for you.<br>
+      I hope it makes you smile. ❤️
+    </p>
+
+    <a href="https://mohammedsaooddangor98-rgb.github.io/something-for-you/">
+      OPEN YOUR SURPRISE ♡
+    </a>
+
+  </div>
+
+</main>
+
+<script>
+function openEnvelope() {
+
+  const envelope = document.getElementById("envelope");
+
+  if (envelope.classList.contains("open")) return;
+
+  envelope.classList.add("open");
+
+  document.getElementById("instruction").style.display = "none";
+
+  setTimeout(() => {
+    document.getElementById("reveal").style.display = "block";
+  }, 1100);
+
+}
+</script>
+
+</body>
+</html>
