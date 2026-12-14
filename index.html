@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+  <title>A Little Something for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="ambient-glow glow-one" aria-hidden="true"></div>
+  <div class="ambient-glow glow-two" aria-hidden="true"></div>
+  <div class="lantern lantern-one" aria-hidden="true">♡</div>
+  <div class="lantern lantern-two" aria-hidden="true">✦</div>
+  <div class="lantern lantern-three" aria-hidden="true">♡</div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-ornament" aria-hidden="true">✧</div>
+      <p class="eyebrow">21 — 25 DECEMBER 2026</p>
+      <h1>A little piece<br><span>of me, for you.</span></h1>
+      <p class="subtitle">Five days, five little surprises. Open one whenever it becomes your day.</p>
+    </header>
+
+    <section class="countdown-section" aria-live="polite">
+      <p id="countdownLabel">The first surprise unlocks in</p>
+      <div class="countdown">
+        <div class="time-box"><strong id="days">--</strong><small>days</small></div>
+        <div class="time-box"><strong id="hours">--</strong><small>hours</small></div>
+        <div class="time-box"><strong id="minutes">--</strong><small>minutes</small></div>
+        <div class="time-box"><strong id="seconds">--</strong><small>seconds</small></div>
+      </div>
+    </section>
+
+    <section class="surprises-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR LITTLE SURPRISES</p>
+          <h2>One day at a time</h2>
+        </div>
+        <span id="progressText">0 of 5 unlocked</span>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+    </section>
+
+    <section class="little-note">
+      <span class="note-star">✧</span>
+      <p>And if you happen to miss me a little,<br>that's okay. I might miss you too.</p>
+      <span class="note-heart">♡</span>
+    </section>
+
+    <footer>Made with a little thought, and a lot of affection. <span>♥</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
